@@ -1,0 +1,1 @@
+var t={title:"外観",label:"テーマ",auto:"システムに従う",light:"ライト",dark:"ダーク",site:"サイトのスキンに従う"};export{t as default};

@@ -1,0 +1,1 @@
+import{s as r}from"./index.Bz1jDPWG.js";function i(o,n){let t=document.createElement("div");t.style.display="contents";let e=r(o,t);return n.on(n.Event.Destroy,()=>void e()),t}function a(o,n){let t={};for(let e of n){let l=document.createElement("div");l.className=`${o}__slot ${o}__slot--${e}`,l.dataset.ipeSlot=e,t[e]=l}return t}export{a as n,i as t};

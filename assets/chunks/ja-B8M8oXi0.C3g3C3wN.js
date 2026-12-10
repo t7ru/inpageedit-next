@@ -1,0 +1,1 @@
+var r={title:"クイックアップロードの設定",summary:"クイックアップロードの既定の要約",defaultDescription:"新しいファイルの既定の説明"},e={noRepo:"このウィキにはアップロード先のファイルリポジトリがありません。",noSource:"アップロードする内容がありません。ファイル、URL、またはファイルキーを指定してください。"},o={prefs:r,error:e};export{o as default,e as error,r as prefs};

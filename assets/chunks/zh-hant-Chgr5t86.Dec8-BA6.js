@@ -1,0 +1,1 @@
+var e={preview:"預覽",title:{loading:"預覽 - 載入中...",loaded:"預覽 - {title}",failed:"預覽 - 失敗"},failed:"預覽失敗",categories:"分類",prefs:{title:"快速預覽選項",keyshortcut:"在快速編輯模態框中開啟快速預覽的快速鍵",linkBehavior:{label:"預覽連結",block:"一般點擊不開啟",newTab:"在新分頁開啟"}}};export{e as default};

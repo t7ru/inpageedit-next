@@ -1,0 +1,1 @@
+var e={preview:"预览",title:{loading:"预览 - 加载中……",loaded:"预览 - {title}",failed:"预览 - 失败"},failed:"预览失败",categories:"分类",prefs:{title:"快速预览选项",keyshortcut:"在快速编辑弹窗中打开快速预览的快捷键",linkBehavior:{label:"预览链接",block:"普通点击不打开",newTab:"在新标签页打开"}}};export{e as default};

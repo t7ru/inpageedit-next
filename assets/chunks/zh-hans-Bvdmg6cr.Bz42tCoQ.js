@@ -1,0 +1,1 @@
+var e={prefs:{category:"页内链",title:"页内链首选项",description:"在正文链接后加上快速编辑、快速差异按钮。",enable:"启用页内链",quickEdit:"为快速编辑启用页内链",redlinks:"为红链显示快速编辑按钮",quickDiff:"为快速差异启用页内链"},demo:{title:"示例：正文中的链接",link:"某个页面",redlink:"不存在的页面",diff:"某次差异"}};export{e as default};

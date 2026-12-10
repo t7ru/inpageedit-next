@@ -1,0 +1,1 @@
+var t={title:"外观",label:"主题",auto:"跟随系统",light:"浅色",dark:"深色",site:"跟随站点皮肤"};export{t as default};

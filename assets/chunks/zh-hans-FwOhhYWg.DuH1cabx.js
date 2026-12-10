@@ -1,0 +1,1 @@
+var e={templates:"使用的模板",images:"使用的图片",empty:"无。",tab:{templates:"模板",images:"图片"},missing:"缺失",openFilePage:"打开文件页",copyLink:"复制 [[File:…]]",upload:"上传",overwrite:"覆盖上传",copied:"已复制",copyFailed:"复制失败",insert:"插入到光标处",copyLabel:"复制为",filename:"文件名",inserted:"已插入编辑框",info:{size:"大小",dimensions:"尺寸",type:"类型"},enlarge:"查看大图"};export{e as default};

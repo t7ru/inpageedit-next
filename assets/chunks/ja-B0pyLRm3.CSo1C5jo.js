@@ -1,0 +1,1 @@
+var e={prefs:{category:"記事内リンク",title:"記事内リンク設定",description:"本文中のリンクの後ろにクイック編集・クイック差分のボタンを付けます。",enable:"記事内リンクを有効にする",quickEdit:"クイック編集用の記事内リンクを有効にする",redlinks:"赤リンクにクイック編集ボタンを表示する",quickDiff:"クイック差分表示用の記事内リンクを有効にする"},demo:{title:"例：本文中のリンク",link:"あるページ",redlink:"存在しないページ",diff:"ある差分"}};export{e as default};

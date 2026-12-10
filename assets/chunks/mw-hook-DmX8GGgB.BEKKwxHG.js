@@ -1,0 +1,1 @@
+function a(t){let e=window;(e.RLQ||=[]).push(()=>{e.mw?.hook&&t(e.mw,e.jQuery)})}function k(t){a((e,o)=>e.hook("wikipage.content").fire(o?o(t):t))}function w(t,e){let o=n=>{let f=n?.[0]??n;f instanceof HTMLElement&&e(f)},i=!1,c;a(n=>{i||(c=n,n.hook("wikipage.content").add(o))}),t.effect(()=>()=>{i=!0,c?.hook("wikipage.content").remove(o)})}export{w as n,k as t};

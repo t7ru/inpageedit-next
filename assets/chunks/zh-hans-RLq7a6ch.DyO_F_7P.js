@@ -1,0 +1,1 @@
+var r={title:"快速上传选项",summary:"快速上传的默认摘要",defaultDescription:"新文件的默认描述"},e={noRepo:"此 wiki 没有可上传的文件仓库。",noSource:"没有可上传的内容：请提供文件、URL 或文件键。"},o={prefs:r,error:e};export{o as default,e as error,r as prefs};

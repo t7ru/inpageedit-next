@@ -1,0 +1,1 @@
+var e={prefs:{category:"文章內連結",title:"文章內連結偏好設定",description:"在正文連結後加上快速編輯、快速差異按鈕。",enable:"啟用文章內連結",quickEdit:"為快速編輯啟用文章內連結",redlinks:"為紅鏈顯示快速編輯按鈕",quickDiff:"為快速差異比較啟用文章內連結"},demo:{title:"示例：正文中的連結",link:"某個頁面",redlink:"不存在的頁面",diff:"某次差異"}};export{e as default};

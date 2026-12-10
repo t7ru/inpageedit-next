@@ -1,0 +1,1 @@
+var e={quickRedirect:"快速重定向",from:"重定向自",to:"重定向至",swap:"交换来源与目标",overwrite:"即使来源页面已存在也强制创建重定向",submit:"创建重定向",error:"重定向失败",success:"重定向已创建。"};export{e as default};

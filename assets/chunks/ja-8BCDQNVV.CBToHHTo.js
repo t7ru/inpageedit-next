@@ -1,0 +1,1 @@
+var e={preview:"プレビュー",title:{loading:"プレビュー - 読み込み中...",loaded:"プレビュー - {title}",failed:"プレビュー - 失敗"},failed:"プレビューに失敗しました",categories:"カテゴリ",prefs:{title:"クイックプレビューのオプション",keyshortcut:"クイック編集モーダルでクイックプレビューを開くキーショートカット",linkBehavior:{label:"プレビュー内のリンク",block:"通常のクリックでは開かない",newTab:"新しいタブで開く"}}};export{e as default};

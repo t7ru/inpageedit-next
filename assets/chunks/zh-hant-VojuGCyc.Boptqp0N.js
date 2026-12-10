@@ -1,0 +1,1 @@
+var r={title:"快速上傳選項",summary:"快速上傳的預設摘要",defaultDescription:"新檔案的預設描述"},e={noRepo:"此 wiki 沒有可上傳的檔案庫。",noSource:"沒有可上傳的內容：請提供檔案、URL 或檔案鍵。"},o={prefs:r,error:e};export{o as default,e as error,r as prefs};
