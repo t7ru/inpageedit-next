@@ -14,7 +14,7 @@ import {
   OfficialFeatures,
   parseVersion,
   Market,
-  readPageContext,
+  readPageContextWhenReady,
 } from './browser'
 
 export * from './browser'
@@ -84,7 +84,7 @@ async function autoload() {
 
   // Throws MissingPageContextError if mw.config lacks the site facts: the rejection is the console
   // report (production builds strip console.* calls) and stops the startup.
-  const page = readPageContext()
+  const page = await readPageContextWhenReady()
 
   const ipe = createBrowserInPageEdit({ page, previousVersion: readLastVersion() })
   window.ipe = ipe

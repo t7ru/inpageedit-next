@@ -44,6 +44,18 @@ export function readPageContext(
   return Object.freeze({ ...source }) as PageContext
 }
 
+export async function readPageContextWhenReady(): Promise<PageContext> {
+  try {
+    return readPageContext()
+  } catch (error) {
+    if (!(error instanceof MissingPageContextError)) throw error
+  }
+  const enqueue = (window as any).mw?.loader?.enqueue
+  if (typeof enqueue !== 'function') return readPageContext()
+  await new Promise<void>((resolve, reject) => enqueue(['mediawiki.base'], resolve, reject))
+  return readPageContext()
+}
+
 /** "//example.org" → "https://example.org" using the page protocol */
 export function absoluteServer(server: string, protocol = location.protocol): string {
   return server.startsWith('//') ? `${protocol}${server}` : server
