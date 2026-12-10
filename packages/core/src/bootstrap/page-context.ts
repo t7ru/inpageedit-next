@@ -44,6 +44,18 @@ export function readPageContext(
   return Object.freeze({ ...source }) as PageContext
 }
 
+export async function readPageContextWhenReady(): Promise<PageContext> {
+  const deadline = Date.now() + 10_000
+  for (;;) {
+    try {
+      return readPageContext()
+    } catch (error) {
+      if (!(error instanceof MissingPageContextError) || Date.now() >= deadline) throw error
+    }
+    await new Promise<void>((resolve) => setTimeout(resolve, 50))
+  }
+}
+
 /** "//example.org" → "https://example.org" using the page protocol */
 export function absoluteServer(server: string, protocol = location.protocol): string {
   return server.startsWith('//') ? `${protocol}${server}` : server

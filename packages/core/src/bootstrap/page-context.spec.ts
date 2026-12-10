@@ -1,9 +1,10 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
   apiEndpointOf,
   bootstrapOf,
   MissingPageContextError,
   readPageContext,
+  readPageContextWhenReady,
 } from './page-context'
 
 const CONFIG = {
@@ -35,5 +36,52 @@ describe('页面上下文推导', () => {
     const page = readPageContext(source)
     source.wgServer = 'changed'
     expect(page.wgServer).toBe('//zh.example.org')
+  })
+})
+
+describe('readPageContextWhenReady', () => {
+  afterEach(() => {
+    delete (window as any).mw
+    vi.useRealTimers()
+  })
+
+  it('returns at once when the site facts are already present', async () => {
+    let calls = 0
+    ;(window as any).mw = {
+      config: {
+        get: () => {
+          calls++
+          return CONFIG
+        },
+      },
+    }
+    const page = await readPageContextWhenReady()
+    expect(page.wgServer).toBe('//zh.example.org')
+    expect(calls).toBe(1)
+  })
+
+  it('retries while wgServer is missing then returns the completed config', async () => {
+    vi.useFakeTimers()
+    const configs: Array<Record<string, unknown> | undefined> = [
+      undefined,
+      { wgPageName: 'Main_Page' },
+      CONFIG,
+    ]
+    ;(window as any).mw = { config: { get: () => configs.shift() } }
+    const promise = readPageContextWhenReady()
+    await vi.advanceTimersByTimeAsync(50)
+    await vi.advanceTimersByTimeAsync(50)
+    const page = await promise
+    expect(page.wgServer).toBe('//zh.example.org')
+    expect(page.wgPageName).toBeUndefined()
+  })
+
+  it('throws MissingPageContextError after the timeout if the site facts never arrive', async () => {
+    vi.useFakeTimers()
+    ;(window as any).mw = { config: { get: () => undefined } }
+    const promise = readPageContextWhenReady()
+    const assertion = expect(promise).rejects.toThrow(MissingPageContextError)
+    await vi.advanceTimersByTimeAsync(10_000)
+    await assertion
   })
 })
